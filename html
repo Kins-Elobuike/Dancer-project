@@ -4,329 +4,704 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Explore Christmas Wonderland</title>
+<title>Santa: Save Christmas</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --gold: #f5c76b;
+  --ice: #b9e8ff;
+  --dark: #07111f;
+  --panel: rgba(10, 25, 43, .88);
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #061525, #102d43, #071321);
-    color: white;
-    min-height: 100vh;
-    overflow-x: hidden;
+  background: var(--dark);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
 }
 
-/* Animated background glow */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(circle at 20% 30%, #174c6b55, transparent 35%),
-      radial-gradient(circle at 80% 70%, #a77b2d33, transparent 35%);
-    animation: glow 8s ease-in-out infinite alternate;
-    pointer-events: none;
-}
-
-@keyframes glow {
-    from { opacity: 0.4; }
-    to { opacity: 1; }
-}
-
-/* Christmas lights */
-.lights {
-    display: flex;
-    justify-content: space-around;
-    padding: 15px 0;
-    background: #07111d;
-    border-bottom: 2px solid #c9a44c;
-}
-
-.bulb {
-    width: 13px;
-    height: 18px;
-    border-radius: 50%;
-    background: #ffd76a;
-    box-shadow: 0 0 15px #ffd76a;
-    animation: twinkle 1.5s infinite alternate;
-}
-
-.bulb:nth-child(2n) {
-    background: #e85b5b;
-    box-shadow: 0 0 15px #e85b5b;
-    animation-delay: .5s;
-}
-
-.bulb:nth-child(3n) {
-    background: #64d9a0;
-    box-shadow: 0 0 15px #64d9a0;
-    animation-delay: 1s;
-}
-
-@keyframes twinkle {
-    from { opacity: .4; transform: scale(.8); }
-    to { opacity: 1; transform: scale(1.15); }
-}
-
-/* Navigation */
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    position: relative;
-    z-index: 2;
-}
-
-.logo {
-    color: #f4d58a;
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: #f4d58a;
-}
-
-/* Hero */
-.hero {
-    min-height: 65vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 70px 20px;
-    position: relative;
-    z-index: 1;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 7vw, 76px);
-    color: #f4d58a;
-    text-shadow: 0 0 15px #d6a84488, 0 0 35px #d6a84455;
-    animation: titleGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes titleGlow {
-    from { text-shadow: 0 0 10px #d6a84466; }
-    to { text-shadow: 0 0 30px #f4d58a, 0 0 55px #c99b3b; }
-}
-
-.hero p {
-    margin-top: 20px;
-    font-size: 19px;
-    color: #d7e5ee;
-}
-
-.hero .welcome {
-    color: #e9bd65;
-    letter-spacing: 5px;
-    margin-bottom: 18px;
-    font-size: 13px;
-}
-
-/* Cards */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    max-width: 1050px;
-    width: 90%;
-    margin: -15px auto 80px;
-    position: relative;
-    z-index: 2;
-}
-
-.card {
-    background: linear-gradient(145deg, #17334a, #0b1d2d);
-    border: 1px solid #b9924b88;
-    border-radius: 18px;
-    padding: 35px 20px;
-    text-align: center;
-    box-shadow: 0 10px 30px #0005;
-    transition: .35s;
-    animation: rise 1s ease both;
-}
-
-.card:nth-child(2) { animation-delay: .2s; }
-.card:nth-child(3) { animation-delay: .4s; }
-
-@keyframes rise {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.card:hover {
-    transform: translateY(-12px);
-    border-color: #f4d58a;
-    box-shadow: 0 0 30px #e9bd6544;
-}
-
-.card .icon {
-    font-size: 48px;
-    margin-bottom: 18px;
-}
-
-.card h2 {
-    color: #f4d58a;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #c7d6e0;
-    line-height: 1.6;
-    margin-bottom: 24px;
-}
-
-.card a {
-    display: inline-block;
-    background: linear-gradient(135deg, #a77b2d, #e6c16d);
-    color: #102033;
-    padding: 12px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.card a:hover {
-    box-shadow: 0 0 20px #f4d58a99;
-    transform: scale(1.06);
-}
-
-/* Snow */
 .snow {
-    position: fixed;
-    top: -20px;
-    color: white;
-    pointer-events: none;
-    z-index: 5;
-    animation: fall linear forwards;
-    text-shadow: 0 0 8px white;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -15px;
+  color: white;
+  opacity: .8;
+  animation: fall linear infinite;
 }
 
 @keyframes fall {
-    to {
-        transform: translateY(110vh) translateX(35px);
-        opacity: .2;
-    }
+  to {
+    transform: translateY(110vh) translateX(35px);
+  }
 }
 
-/* Footer */
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  width: 100%;
+  z-index: 20;
+  background: rgba(3, 12, 24, .65);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #d8e5f1;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  padding: 130px 9% 90px;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(3,12,24,.96) 0%, rgba(3,12,24,.72) 48%, rgba(3,12,24,.15) 100%),
+    linear-gradient(0deg, #07111f 0%, transparent 40%),
+    url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content {
+  max-width: 680px;
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(48px, 7vw, 86px);
+  line-height: 1.05;
+  text-shadow: 0 5px 30px #000;
+}
+
+h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: #d3e0ed;
+  max-width: 550px;
+  line-height: 1.8;
+  margin: 25px 0 32px;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 30px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .3s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f7d78b, #d69b35);
+  color: #18202a;
+  box-shadow: 0 8px 30px rgba(218,163,64,.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(218,163,64,.4);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255,255,255,.45);
+  color: white;
+  background: rgba(255,255,255,.06);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,.15);
+}
+
+.stats {
+  display: flex;
+  gap: 45px;
+  margin-top: 55px;
+  flex-wrap: wrap;
+}
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 27px;
+}
+
+.stat small {
+  color: #a8bdcf;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+section {
+  padding: 95px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 800;
+}
+
+.section-heading h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  margin-top: 14px;
+}
+
+.section-heading p {
+  color: #9fb2c6;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.worlds {
+  background: linear-gradient(#07111f, #0b1b2c);
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.world-card {
+  min-height: 290px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+  transition: .35s;
+  background-size: cover;
+  background-position: center;
+}
+
+.world-card:hover {
+  transform: translateY(-9px);
+  border-color: var(--gold);
+}
+
+.world-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(2,9,18,.97), rgba(2,9,18,.05));
+}
+
+.world-info {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  right: 15px;
+}
+
+.world-info small {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.world-info h3 {
+  font-family: 'Cinzel', serif;
+  margin: 8px 0;
+  font-size: 22px;
+}
+
+.world-info p {
+  font-size: 12px;
+  color: #c2d0dc;
+}
+
+.story {
+  background:
+    linear-gradient(rgba(5,15,28,.92), rgba(5,15,28,.96)),
+    url('https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1800&q=80') center/cover;
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.story-image {
+  min-height: 390px;
+  border-radius: 10px;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.2), transparent),
+    url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1000&q=85') center/cover;
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.story-text h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 37px;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.story-text h2 span {
+  color: var(--gold);
+}
+
+.story-text p {
+  color: #b6c6d5;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.feature {
+  background: var(--panel);
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+}
+
+.feature .emoji {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  font-size: 15px;
+  margin-bottom: 9px;
+  color: var(--gold);
+}
+
+.feature p {
+  color: #a9bbca;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.bosses {
+  background: #081625;
+}
+
+.boss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.boss {
+  background: linear-gradient(145deg, #132b41, #091421);
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  text-align: center;
+  transition: .3s;
+}
+
+.boss:hover {
+  border-color: #b7dfff;
+  transform: translateY(-5px);
+}
+
+.boss .emoji {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.boss h3 {
+  font-family: 'Cinzel', serif;
+  margin-bottom: 10px;
+}
+
+.boss p {
+  color: #9fb3c6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.final {
+  padding: 100px 8%;
+  text-align: center;
+  background:
+    linear-gradient(rgba(3,10,20,.83), rgba(3,10,20,.96)),
+    url('https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.final h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(35px, 5vw, 58px);
+  margin-bottom: 20px;
+}
+
+.final h2 span {
+  color: var(--gold);
+}
+
+.final p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: #c1d0de;
+  line-height: 1.8;
+}
+
 footer {
-    text-align: center;
-    padding: 25px;
-    color: #aebfcb;
-    border-top: 1px solid #b9924b55;
-    position: relative;
-    z-index: 2;
+  padding: 30px 8%;
+  text-align: center;
+  background: #030a13;
+  color: #8195a8;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
-@media (max-width: 700px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
+footer strong {
+  color: var(--gold);
+}
 
-    nav a {
-        margin: 0 8px;
-    }
+@media(max-width: 750px) {
+  header {
+    padding: 0 5%;
+  }
 
-    .cards {
-        grid-template-columns: 1fr;
-        max-width: 400px;
-    }
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .hero {
+    min-height: 720px;
+    padding-left: 7%;
+    background-position: 62% center;
+  }
+
+  .story-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .story-image {
+    min-height: 260px;
+  }
+
+  .stats {
+    gap: 25px;
+  }
+}
+
+@media(max-width: 430px) {
+  nav a:nth-child(2),
+  nav a:nth-child(3) {
+    display: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="lights">
-    <span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span>
-</div>
+<div class="snow" id="snow"></div>
 
-<nav>
-    <div class="logo">🎄 CHRISTMAS WONDERLAND</div>
-    <div>
-        <a href="index.html">Home</a>
-        <a href="#explore">Explore</a>
-        <a href="#footer">About</a>
+<header>
+  <div class="logo">🎄 SANTA'S QUEST</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#worlds">WORLDS</a>
+    <a href="#story">STORY</a>
+    <a href="#bosses">BOSSES</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="tag">A CHRISTMAS ADVENTURE • 20 LEVELS</div>
+
+      <h1>SAVE<br><span>CHRISTMAS</span></h1>
+
+      <p>
+        Christmas is in danger. The Grinch has stolen the presents
+        and taken over the North Pole. Join Santa and Dancer on an
+        unforgettable journey across five frozen worlds.
+      </p>
+
+      <div class="buttons">
+        <a href="#game" class="btn btn-primary">▶ PLAY GAME</a>
+        <a href="#story" class="btn btn-secondary">EXPLORE STORY</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>20</strong>
+          <small>STORY LEVELS</small>
+        </div>
+        <div class="stat">
+          <strong>5</strong>
+          <small>CHRISTMAS WORLDS</small>
+        </div>
+        <div class="stat">
+          <strong>5</strong>
+          <small>MAIN BOSSES</small>
+        </div>
+      </div>
     </div>
-</nav>
+  </section>
 
-<section class="hero">
-    <div class="welcome">✨ THE MAGIC OF CHRISTMAS ✨</div>
-    <h1>Christmas Wonderland</h1>
-    <p>Discover the magic, enjoy the fun and celebrate together.</p>
-</section>
-
-<section class="cards" id="explore">
-
-    <div class="card">
-        <div class="icon">🎮</div>
-        <h2>Games</h2>
-        <p>Enter the world of Christmas games and adventures.</p>
-        <a href="games.html">Play Games</a>
+  <section class="worlds" id="worlds">
+    <div class="section-heading">
+      <small>EXPLORE THE NORTH POLE</small>
+      <h2>Five Frozen Worlds</h2>
+      <p>Every world has new challenges, enemies and secrets.</p>
     </div>
 
-    <div class="card">
-        <div class="icon">🎁</div>
-        <h2>Christmas Quiz</h2>
-        <p>Test your Christmas knowledge with our festive quiz.</p>
-        <a href="quiz.html">Take the Quiz</a>
+    <div class="world-grid">
+      <div class="world-card" style="background-image:url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=700&q=80')">
+        <div class="world-info">
+          <small>LEVELS 1–4</small>
+          <h3>Santa's Workshop</h3>
+          <p>Discover the secret behind the hacked toy robots.</p>
+        </div>
+      </div>
+
+      <div class="world-card" style="background-image:url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=80')">
+        <div class="world-info">
+          <small>LEVELS 5–8</small>
+          <h3>Snowy Village</h3>
+          <p>A frozen village full of mysterious creatures.</p>
+        </div>
+      </div>
+
+      <div class="world-card" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=80')">
+        <div class="world-info">
+          <small>LEVELS 9–12</small>
+          <h3>Frozen Forest</h3>
+          <p>Explore an ancient forest covered in ice.</p>
+        </div>
+      </div>
+
+      <div class="world-card" style="background-image:url('https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?auto=format&fit=crop&w=700&q=80')">
+        <div class="world-info">
+          <small>LEVELS 13–16</small>
+          <h3>Christmas City</h3>
+          <p>A beautiful city taken over by Grinch technology.</p>
+        </div>
+      </div>
+
+      <div class="world-card" style="background-image:url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=700&q=80')">
+        <div class="world-info">
+          <small>LEVELS 17–20</small>
+          <h3>Grinch Mountain</h3>
+          <p>Reach the Grinch's fortress for the final showdown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-layout">
+      <div class="story-image"></div>
+
+      <div class="story-text">
+        <div class="tag">THE STORY BEGINS</div>
+        <h2>Christmas Needs <span>A Hero.</span></h2>
+        <p>
+          On Christmas Eve, the Grinch launches his biggest plan yet.
+          The presents disappear, the North Pole falls into darkness,
+          and Santa must travel through dangerous frozen lands.
+        </p>
+        <p>
+          With Dancer by his side, Santa must rescue the elves,
+          recover the stolen presents and bring Christmas magic
+          back to the world.
+        </p>
+        <a href="#bosses" class="btn btn-primary">DISCOVER THE BOSSES</a>
+      </div>
     </div>
 
-    <div class="card">
-        <div class="icon">⭐</div>
-        <h2>Christmas Surprises</h2>
-        <p>Discover festive activities and special surprises.</p>
-        <a href="surprises.html">Discover More</a>
+    <div class="features">
+      <div class="feature">
+        <div class="emoji">🎅</div>
+        <h3>Santa Claus</h3>
+        <p>Play as Santa on an epic mission to save Christmas.</p>
+      </div>
+      <div class="feature">
+        <div class="emoji">🦌</div>
+        <h3>Dancer</h3>
+        <p>Your loyal reindeer companion throughout the adventure.</p>
+      </div>
+      <div class="feature">
+        <div class="emoji">✨</div>
+        <h3>Christmas Magic</h3>
+        <p>Unlock magical abilities as you progress through levels.</p>
+      </div>
+      <div class="feature">
+        <div class="emoji">🏆</div>
+        <h3>Progression</h3>
+        <p>Complete challenges and unlock new rewards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bosses" id="bosses">
+    <div class="section-heading">
+      <small>THE BIGGEST CHALLENGES</small>
+      <h2>Meet The Bosses</h2>
+      <p>Every world ends with an unforgettable boss encounter.</p>
     </div>
 
-</section>
+    <div class="boss-grid">
+      <div class="boss">
+        <div class="emoji">🤖</div>
+        <h3>Giant Nutcracker</h3>
+        <p>The giant guardian of Santa's Workshop.</p>
+      </div>
 
-<footer id="footer">
-    <p>❄ Made with Christmas magic ❄</p>
-    <p>© 2026 Christmas Wonderland</p>
+      <div class="boss">
+        <div class="emoji">❄️</div>
+        <h3>Frost Troll</h3>
+        <p>A powerful creature guarding the Snowy Village.</p>
+      </div>
+
+      <div class="boss">
+        <div class="emoji">🐉</div>
+        <h3>Ice Dragon</h3>
+        <p>An ancient beast hidden deep inside the Frozen Forest.</p>
+      </div>
+
+      <div class="boss">
+        <div class="emoji">⚙️</div>
+        <h3>Grinch Engineer</h3>
+        <p>The mastermind behind the Grinch's inventions.</p>
+      </div>
+
+      <div class="boss">
+        <div class="emoji">👹</div>
+        <h3>Giant Grinch Robot</h3>
+        <p>A massive machine guarding the mountain fortress.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="game">
+    <div class="tag">THE FATE OF CHRISTMAS IS IN YOUR HANDS</div>
+    <h2>Are You Ready<br><span>To Save Christmas?</span></h2>
+    <p>
+      Twenty levels. Five worlds. One final mission.
+      The adventure begins here.
+    </p>
+    <button class="btn btn-primary" onclick="playGame()">▶ PLAY NOW</button>
+    <p id="gameMessage" style="margin-top:18px;font-size:12px;color:#f5c76b;">
+      The game will be connected here when the game files are ready.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <strong>SANTA'S QUEST</strong> • SAVE CHRISTMAS
+  <br><br>
+  A Christmas adventure made with imagination.
 </footer>
 
 <script>
-// Create falling snow
-function createSnow() {
-    const snow = document.createElement("div");
-    snow.className = "snow";
-    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+// Falling snow
+const snow = document.getElementById("snow");
 
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (Math.random() * 14 + 8) + "px";
-    snow.style.opacity = Math.random() * 0.7 + 0.3;
-    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
-
-    document.body.appendChild(snow);
-
-    setTimeout(() => snow.remove(), 11000);
+for (let i = 0; i < 75; i++) {
+  const flake = document.createElement("div");
+  flake.className = "flake";
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (Math.random() * 12 + 7) + "px";
+  flake.style.animationDuration = (Math.random() * 10 + 7) + "s";
+  flake.style.animationDelay = (Math.random() * 12) + "s";
+  snow.appendChild(flake);
 }
 
-setInterval(createSnow, 180);
+// Connect the actual game later
+function playGame() {
+  document.getElementById("gameMessage").textContent =
+    "The game is not connected yet. Your friends can connect their game here later.";
+}
 </script>
 
 </body>
