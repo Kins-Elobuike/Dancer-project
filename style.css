@@ -2,7 +2,7 @@
   paddy:0;
 }
 body{
-  background-image: url("")
+  background-image: url(" santa.jpg")
 }
 
 #game{
@@ -11,7 +11,7 @@ height: 500px;
 border: 1px 
 margin: auto;
 box-sizing: border-box;
-background-image; url("")
+background-image; url("track.png")
 }
 
 #charater {
