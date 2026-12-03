@@ -54,4 +54,27 @@ setInterval(function () {
 }, 1); 
 document.getElementById('right').addEventListener('touchstart', moveRight);
 document.getElementById('left').addEventListener('touchstart', moveLeft);
+const christmasMusic = document.getElementById("christmasMusic");
+
+function startChristmasmusic() {
+    christmasMusic.volume = 1;
+    christmasMusic.play();
+}
+
+function stopChristmasMusic() {
+    christmasMusic.pause();
+}
+
+function toggleMusic() {
+    if (christmasMusic.paused) {
+        christmasMusic.play();
+        document.getElementById("musicBtn").innerText = "🎵 Music ON";
+    } else {
+        christmasMusic.pause();
+        document.getElementById("musicBtn").innerText = "🔇 Music OFF";
+    }
+}
+
+
+
     
