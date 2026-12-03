@@ -1,3 +1,4 @@
+
 <head>
   <meta http-equiv="content-typr"content="textlhtml; charset=utf-8"/>
   <title>Dancer Dash</title>
@@ -17,7 +18,22 @@
  </div>
 
 
- <script src=".main.js"></script>
+ <script src=".main.js">
+    const music = document.getElementById("christmasMusic");
+ const musicBtn = document.getElementById("musicBtn");
+
+ function toggleMusic() {
+
+     if (music.paused) {
+         music.play();
+         musicBtn.innerHTML = "🎵 Music ON";
+     } else {
+         music.pause();
+         musicBtn.innerHTML = "🎵 Music OFF";
+     }
+
+ }
+ </script>
 </body>
 
 </html>
